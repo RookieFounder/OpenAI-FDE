@@ -1,70 +1,65 @@
 import { motion } from 'framer-motion'
 
-export default function Section({ sectionNumber, title, children, dark = false }) {
-  const tokens = dark
-    ? {
-        bg: 'var(--color-bg-inverse)',
-        textPrimary: '#ffffff',
-        textSecondary: '#8c8c8c',
-        border: 'rgba(255, 255, 255, 0.1)',
-      }
-    : {
-        bg: 'var(--color-bg)',
-        textPrimary: 'var(--color-text-primary)',
-        textSecondary: 'var(--color-text-secondary)',
-        border: 'var(--color-border)',
-      }
-
+export default function Section({ id, sectionNumber, title, subtitle, children }) {
   return (
-    <section style={{ background: tokens.bg }}>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        viewport={{ once: true, margin: '-80px' }}
+    <motion.section
+      id={id}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.65, ease: 'easeOut' }}
+      viewport={{ once: true, margin: '-60px' }}
+      className="card-padding"
+      style={{
+        background: '#ffffff',
+        borderRadius: 'var(--radius-card)',
+        padding: 56,
+        maxWidth: 'var(--max-width)',
+        margin: '0 auto 40px auto',
+        boxShadow: 'var(--shadow-card)',
+      }}
+    >
+      <p
         style={{
-          maxWidth: 'var(--max-width)',
-          marginInline: 'auto',
-          paddingInline: 'var(--gutter)',
-          paddingBlock: 'var(--section-padding)',
+          fontFamily: 'monospace',
+          fontSize: 11,
+          textTransform: 'uppercase',
+          letterSpacing: '0.12em',
+          color: 'var(--color-text-secondary)',
+          marginBottom: 10,
         }}
       >
+        {String(sectionNumber).padStart(2, '0')}
+      </p>
+
+      <h2
+        style={{
+          fontSize: 34,
+          fontWeight: 700,
+          color: 'var(--color-text-primary)',
+          letterSpacing: '-0.02em',
+          lineHeight: 'var(--leading-tight)',
+        }}
+      >
+        {title}
+      </h2>
+
+      {subtitle && (
         <p
           style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: 11,
-            textTransform: 'uppercase',
-            letterSpacing: '0.12em',
-            color: tokens.textSecondary,
-          }}
-        >
-          {String(sectionNumber).padStart(2, '0')}
-        </p>
-
-        <h2
-          style={{
-            fontSize: 36,
+            fontSize: 17,
             fontWeight: 400,
-            lineHeight: 'var(--leading-tight)',
-            letterSpacing: '-0.01em',
-            color: tokens.textPrimary,
-            marginTop: 16,
+            color: 'var(--color-text-secondary)',
+            marginTop: 8,
+            lineHeight: 'var(--leading-snug)',
           }}
         >
-          {title}
-        </h2>
+          {subtitle}
+        </p>
+      )}
 
-        <hr
-          style={{
-            border: 'none',
-            borderTop: `1px solid ${tokens.border}`,
-            marginTop: 24,
-            marginBottom: 56,
-          }}
-        />
+      <hr style={{ border: 'none', borderTop: '1px solid var(--color-divider)', margin: '32px 0' }} />
 
-        <div style={{ color: tokens.textPrimary }}>{children}</div>
-      </motion.div>
-    </section>
+      {children}
+    </motion.section>
   )
 }

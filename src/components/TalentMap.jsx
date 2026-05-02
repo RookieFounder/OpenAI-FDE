@@ -3,19 +3,31 @@ import Section from './Section'
 
 const tiers = [
   {
-    label: 'Tier One · Direct archetypes',
-    body: 'Thoughtworks Singapore, Palantir Singapore, GovTech alumni',
+    label: 'Direct Archetypes',
+    labelColor: '#2d6a4f',
+    companies: ['Thoughtworks Singapore', 'Palantir Singapore', 'GovTech Singapore alumni'],
     strike: false,
   },
   {
-    label: 'Tier Two · High-conversion adjacents',
-    body: 'Grab / Sea Group, Stripe / Twilio APAC, Regional AI startups (Series A/B, enterprise-facing), Singtel / Large Telcos · System Integrators (selective)',
-    note: 'SI candidates require careful screening — delivery discipline is high, but customer ownership mindset varies significantly.',
+    label: 'High-Conversion Adjacents',
+    labelColor: '#1a3a5c',
+    companies: [
+      'Grab / Sea Group (platform engineers)',
+      'Stripe / Twilio APAC (deployment engineers)',
+      'Singtel / Large Telcos',
+      'System Integrators (selective)',
+      'Series A/B APAC AI startups',
+    ],
     strike: false,
+    note: 'SI candidates need careful screening — delivery discipline is high, but customer ownership mindset varies.',
   },
   {
-    label: 'Tier Three · Common mistake',
-    body: 'FAANG L5/L6 APAC, Cloud vendor pre-sales SEs',
+    label: 'Common Mistake',
+    labelColor: '#8f3a3a',
+    companies: [
+      'FAANG L5/L6 APAC (without deployment filter)',
+      'Cloud vendor pre-sales SEs (AWS, GCP, Azure)',
+    ],
     strike: true,
   },
 ]
@@ -24,59 +36,68 @@ const fadeUp = (delay) => ({
   initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease: 'easeOut' },
-  viewport: { once: true, margin: '-80px' },
+  viewport: { once: true, margin: '-60px' },
 })
 
 export default function TalentMap() {
   return (
-    <Section sectionNumber="02" title="Where the real pool lives in APAC">
+    <Section
+      id="talent-map"
+      sectionNumber="02"
+      title="Where the real pool lives"
+      subtitle="APAC-specific. Estimated 300–500 genuine archetypes in the region."
+    >
       <div
+        className="talent-map-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: '2fr 3fr',
-          gap: 'var(--gutter)',
+          gridTemplateColumns: '45% 55%',
+          gap: 48,
           alignItems: 'start',
         }}
-        className="talent-map-grid"
       >
-        {/* Left — tier list */}
+        {/* Left — tiers */}
         <motion.div {...fadeUp(0)}>
           {tiers.map((tier, i) => (
             <div key={tier.label}>
               {i > 0 && (
-                <hr style={{ border: 'none', borderTop: '1px solid var(--color-border)', marginBlock: 28 }} />
+                <hr style={{ border: 'none', borderTop: '1px solid var(--color-divider)', margin: '20px 0' }} />
               )}
               <p
                 style={{
-                  fontFamily: 'var(--font-mono)',
                   fontSize: 10,
+                  fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: '0.12em',
-                  color: 'var(--color-text-secondary)',
-                  marginBottom: 12,
+                  color: tier.labelColor,
                 }}
               >
                 {tier.label}
               </p>
-              <p
-                style={{
-                  fontSize: 15,
-                  fontWeight: 400,
-                  lineHeight: 1.7,
-                  color: tier.strike ? 'var(--color-text-secondary)' : 'var(--color-text-primary)',
-                  textDecoration: tier.strike ? 'line-through' : 'none',
-                }}
-              >
-                {tier.body}
-              </p>
+              <div style={{ marginTop: 8 }}>
+                {tier.companies.map((name) => (
+                  <p
+                    key={name}
+                    style={{
+                      fontSize: 15,
+                      fontWeight: 500,
+                      color: tier.strike ? 'var(--color-text-secondary)' : 'var(--color-text-primary)',
+                      textDecoration: tier.strike ? 'line-through' : 'none',
+                      lineHeight: 2,
+                    }}
+                  >
+                    {name}
+                  </p>
+                ))}
+              </div>
               {tier.note && (
                 <p
                   style={{
                     fontSize: 13,
                     fontStyle: 'italic',
-                    lineHeight: 1.7,
                     color: 'var(--color-text-secondary)',
-                    marginTop: 10,
+                    marginTop: 12,
+                    lineHeight: 1.6,
                   }}
                 >
                   {tier.note}
@@ -86,34 +107,29 @@ export default function TalentMap() {
           ))}
         </motion.div>
 
-        {/* Right — typographic statement */}
-        <motion.div {...fadeUp(0.2)} style={{ paddingLeft: 'var(--gutter)' }}>
+        {/* Right — stat */}
+        <motion.div {...fadeUp(0.2)}>
           <p
             style={{
-              fontSize: 48,
-              fontWeight: 200,
-              lineHeight: 1.3,
-              letterSpacing: '-0.02em',
+              fontSize: 56,
+              fontWeight: 700,
               color: 'var(--color-text-primary)',
+              lineHeight: 1.2,
+              letterSpacing: '-0.02em',
             }}
           >
-            300 – 500<br />
-            people in APAC<br />
-            genuinely fit<br />
-            this profile.
+            300–500<br />people.
           </p>
-
           <p
             style={{
-              fontSize: 14,
-              fontWeight: 400,
-              lineHeight: 1.6,
+              fontSize: 17,
               color: 'var(--color-text-secondary)',
-              marginTop: 24,
+              marginTop: 16,
+              lineHeight: 1.6,
             }}
           >
-            This is a precision identification problem.<br />
-            Not a volume problem.
+            Genuine APAC FDE archetypes. This is a precision
+            identification problem — not a volume problem.
           </p>
         </motion.div>
       </div>
